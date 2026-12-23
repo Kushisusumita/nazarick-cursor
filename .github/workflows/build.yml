@@ -32,4 +32,4 @@ jobs:
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:GITHUB_REF_NAME dist/nazarick-cursor-windows.zip dist/nazarick-cursor-extension.zip web/nazarick.js --title $env:GITHUB_REF_NAME --notes "See the [README](https://github.com/Kushisusumita/nazarick-cursor#install) for installation."
+        run: gh release create $env:GITHUB_REF_NAME dist/nazarick-cursor-windows.zip dist/nazarick-cursor-extension.zip web/nazarick.js --title "Nazarick Cursor $($env:GITHUB_REF_NAME.TrimStart('v'))" --generate-notes

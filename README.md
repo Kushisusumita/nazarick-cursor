@@ -32,7 +32,7 @@ Browsers draw the zoom-in and zoom-out cursors themselves, so a Windows scheme c
 
 1. Download and extract [`nazarick-cursor-extension.zip`](https://github.com/Kushisusumita/nazarick-cursor/releases/latest/download/nazarick-cursor-extension.zip).
 2. **Chrome, Edge, Brave, Opera:** open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the folder.
-3. **Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick `manifest.json`. It stays until Firefox restarts, because the extension is not signed yet.
+3. **Firefox 140 or later:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick `manifest.json`. It stays until Firefox restarts, because the extension is not signed yet.
 
 ### Website
 
