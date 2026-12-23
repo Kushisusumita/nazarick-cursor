@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Nazarick Cursor</title>
+<style>
+body { margin: 0; padding: 14px; width: 340px; background: #150d12; color: #f7dfb4; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; }
+fieldset { margin: 0; padding: 0; border: 0; }
+legend { padding: 0 0 10px; }
+.sizes { display: grid; grid-template-columns: 52px 62px 78px 1fr; gap: 8px; }
+label { display: grid; grid-template-rows: 100px auto; place-items: center; padding: 4px 0 8px; border: 1px solid #5a3a26; border-radius: 6px; cursor: pointer; }
+label:hover { border-color: #b98440; }
+label:has(:checked) { border-color: #f0b95a; background: #35141a; }
+label:has(:focus-visible) { outline: 2px solid #ffe9b8; outline-offset: 2px; }
+input { position: absolute; opacity: 0; pointer-events: none; }
+img { display: block; }
+</style>
+</head>
+<body>
+<fieldset>
+<legend></legend>
+<div class="sizes"></div>
+</fieldset>
+<script src="popup.js"></script>
+</body>
+</html>

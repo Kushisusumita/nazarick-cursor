@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ainz Regalia · Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at center,#321116,#0a080e 75%);color:#fff0da;min-height:100svh;display:grid;place-items:center;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{width:min(92vw,720px);text-align:center;padding:38px 0}
+small{font:17px Georgia,serif;color:#f9d692;letter-spacing:.35em}
+h1{font:normal clamp(28px,6vw,46px) Georgia,serif;margin:16px 0 25px}
+p{margin:15px 0;color:#d6c3bb}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:28px 0}
+.items>*{display:grid;place-items:center;width:100%;min-height:73px;padding:10px;border:1px solid #99613b66;background:#110c0f80;color:#f7d59c;font:inherit;text-align:center}
+.items>*:hover{border-color:#efb45e}
+button{border:1px solid #e8bf87;background:#251311;color:#ffe8ba;padding:12px 28px;font:inherit;cursor:pointer}
+input::placeholder{color:#d9c2a6}
+</style>
+<script defer src="nazarick.js"></script>
+</head>
+<body>
+<main>
+<small>OVERLORD</small><h1>Ainz Regalia</h1>
+<p>Move over the tiles, click, or hold the left button for two seconds and release.</p>
+<div class="items">
+<button type="button" id="sample">Button</button>
+<input placeholder="Type here" aria-label="Text field">
+<div style="cursor:move">Move</div>
+<div style="cursor:ew-resize">Resize</div>
+<div data-nazarick="Wait">Wait</div>
+<div data-nazarick="NWPen">Pen</div>
+<div data-nazarick="Crosshair">Crosshair</div>
+<div data-nazarick="off">System cursor</div>
+</div>
+<button id="toggle" data-nazarick="off" type="button">Turn off</button>
+</main>
+<script>
+addEventListener('DOMContentLoaded', async () => {
+  const start = () => Nazarick.mount({ size: 48, trail: true });
+  let theme = await start(), clicks = 0;
+  const toggle = document.querySelector('#toggle'), sample = document.querySelector('#sample');
+  toggle.onclick = async () => {
+    if (theme) { theme.destroy(); theme = null } else theme = await start();
+    toggle.textContent = theme ? 'Turn off' : 'Turn on';
+  };
+  sample.onclick = () => { sample.textContent = `Clicks: ${++clicks}` };
+});
+</script>
+</body>
+</html>
